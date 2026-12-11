@@ -1,1 +1,1 @@
-F=require('fs'),P='/input/',i=F.readdirSync(P)[0],s=F.readFileSync(P+i,'utf8').replace(/^\d+\n|([A-Z])\1*/g,(m,c)=>c?m.length+c:''),F.writeFileSync('/output/'+i.slice(0,-2)+'out',s)
+a=require('fs'),d=a.readdirSync('/input')[0],s=a.readFileSync('/input/'+d,'utf8').split('\n'),t=s.slice(1,+s[0]+1).map(x=>x.replace(/(.)\1*/g,m=>m.length+m[0])).join('\n');a.writeFileSync('/output/'+d.replace('.in','.out'),t)
